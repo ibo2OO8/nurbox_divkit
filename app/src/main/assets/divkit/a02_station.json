@@ -1,20 +1,95 @@
 {
   "card": {
     "log_id": "a02_station",
+    "variables": [
+      {
+        "type": "string",
+        "name": "stationName",
+        "value": "Станция Nurbox"
+      },
+      {
+        "type": "string",
+        "name": "stationStatus",
+        "value": "Работает"
+      },
+      {
+        "type": "string",
+        "name": "stationAddress",
+        "value": "ул. Примерная, 1"
+      },
+      {
+        "type": "string",
+        "name": "slotsText",
+        "value": "Доступно powerbank: 4 из 6"
+      },
+      {
+        "type": "string",
+        "name": "rentButtonText",
+        "value": "Сканировать"
+      },
+      {
+        "type": "string",
+        "name": "rentUrl",
+        "value": "nurbox://scan-qr"
+      },
+      {
+        "type": "color",
+        "name": "textColor",
+        "value": "#1C1C1E"
+      },
+      {
+        "type": "color",
+        "name": "surfaceColor",
+        "value": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "name": "buttonColor",
+        "value": "#2E7D32"
+      },
+      {
+        "type": "color",
+        "name": "statusColor",
+        "value": "#2E7D32"
+      }
+    ],
     "states": [
       {
         "state_id": 0,
         "div": {
           "type": "container",
           "orientation": "vertical",
-          "width": { "type": "match_parent" },
-          "paddings": { "top": 20, "bottom": 24, "left": 16, "right": 16 },
-          "background": [ { "type": "solid", "color": "@{surfaceColor}" } ],
+          "width": {
+            "type": "match_parent"
+          },
+          "height": {
+            "type": "wrap_content"
+          },
+          "paddings": {
+            "top": 20,
+            "bottom": 24,
+            "left": 16,
+            "right": 16
+          },
+          "background": [
+            {
+              "type": "solid",
+              "color": "@{surfaceColor}"
+            }
+          ],
+          "border": {
+            "corners_radius": {
+              "top-left": 20,
+              "top-right": 20
+            }
+          },
           "items": [
             {
               "type": "container",
               "orientation": "horizontal",
-              "width": { "type": "match_parent" },
+              "width": {
+                "type": "match_parent"
+              },
               "items": [
                 {
                   "type": "text",
@@ -22,14 +97,30 @@
                   "font_size": 20,
                   "font_weight": "bold",
                   "text_color": "@{textColor}",
-                  "width": { "type": "weighted", "value": 1 }
+                  "width": {
+                    "type": "match_parent",
+                    "weight": 1
+                  }
                 },
                 {
                   "type": "text",
                   "text": "@{stationStatus}",
                   "font_size": 14,
                   "font_weight": "medium",
-                  "text_color": "@{statusColor}"
+                  "text_color": "@{statusColor}",
+                  "margins": {
+                    "right": 12
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "✕",
+                  "font_size": 18,
+                  "text_color": "#8A8A8E",
+                  "action": {
+                    "log_id": "close",
+                    "url": "nurbox://close"
+                  }
                 }
               ]
             },
@@ -38,28 +129,50 @@
               "text": "@{stationAddress}",
               "font_size": 15,
               "text_color": "#6B6B6B",
-              "margins": { "top": 6 }
+              "margins": {
+                "top": 6
+              }
             },
             {
               "type": "text",
               "text": "@{slotsText}",
               "font_size": 15,
               "text_color": "@{textColor}",
-              "margins": { "top": 12 }
+              "margins": {
+                "top": 12
+              }
             },
             {
               "type": "text",
               "text": "@{rentButtonText}",
-              "action": { "log_id": "rent_power_bank", "url": "@{rentUrl}" },
+              "action": {
+                "log_id": "rent_power_bank",
+                "url": "@{rentUrl}"
+              },
               "font_size": 16,
               "font_weight": "medium",
               "text_color": "#FFFFFF",
               "text_alignment_horizontal": "center",
-              "paddings": { "top": 14, "bottom": 14 },
-              "background": [ { "type": "solid", "color": "@{buttonColor}" } ],
-              "corner_radius": 12,
-              "margins": { "top": 20 },
-              "width": { "type": "match_parent" }
+              "text_alignment_vertical": "center",
+              "paddings": {
+                "top": 14,
+                "bottom": 14
+              },
+              "background": [
+                {
+                  "type": "solid",
+                  "color": "@{buttonColor}"
+                }
+              ],
+              "border": {
+                "corner_radius": 12
+              },
+              "width": {
+                "type": "match_parent"
+              },
+              "margins": {
+                "top": 20
+              }
             }
           ]
         }

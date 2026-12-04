@@ -1,77 +1,186 @@
 {
-  "templates": {
-    "bottom_button": {
-      "type": "text",
-      "font_size": 16,
-      "font_weight": "medium",
-      "text_alignment_horizontal": "center",
-      "text_color": "#FFFFFF",
-      "paddings": { "top": 14, "bottom": 14, "left": 16, "right": 16 },
-      "background": [ { "type": "solid", "color": "@{buttonColor}" } ],
-      "corner_radius": 12,
-      "width": { "type": "match_parent" }
-    }
-  },
   "card": {
     "log_id": "a01_map",
+    "variables": [
+      {
+        "type": "string",
+        "name": "howItWorksTitle",
+        "value": "Как это работает?"
+      },
+      {
+        "type": "string",
+        "name": "scanQrTitle",
+        "value": "Скан QR"
+      },
+      {
+        "type": "color",
+        "name": "textColor",
+        "value": "#1C1C1E"
+      },
+      {
+        "type": "color",
+        "name": "surfaceColor",
+        "value": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "name": "buttonColor",
+        "value": "#2E7D32"
+      },
+      {
+        "type": "color",
+        "name": "mapBackground",
+        "value": "#E8EEF2"
+      }
+    ],
     "states": [
       {
         "state_id": 0,
         "div": {
           "type": "container",
-          "width": { "type": "match_parent" },
-          "height": { "type": "match_parent" },
           "orientation": "overlap",
+          "width": {
+            "type": "match_parent"
+          },
+          "height": {
+            "type": "match_parent"
+          },
+          "background": [
+            {
+              "type": "solid",
+              "color": "@{mapBackground}"
+            }
+          ],
           "items": [
             {
               "type": "container",
-              "width": { "type": "match_parent" },
-              "height": { "type": "match_parent" },
-              "alignment_horizontal": "center",
-              "alignment_vertical": "center",
+              "width": {
+                "type": "match_parent"
+              },
+              "height": {
+                "type": "match_parent"
+              },
+              "content_alignment_horizontal": "center",
+              "content_alignment_vertical": "center",
               "items": [
                 {
                   "type": "text",
-                  "text": "map_placeholder",
-                  "text_color": "#9E9E9E",
-                  "font_size": 14
+                  "text": "Здесь будет карта (MapLibre)",
+                  "font_size": 14,
+                  "text_color": "#8A8A8E",
+                  "margins": {
+                    "bottom": 16
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "Станция (пример)",
+                  "action": {
+                    "log_id": "open_station",
+                    "url": "nurbox://station?id=1"
+                  },
+                  "font_size": 16,
+                  "font_weight": "medium",
+                  "text_color": "#2E7D32",
+                  "text_alignment_horizontal": "center",
+                  "text_alignment_vertical": "center",
+                  "paddings": {
+                    "top": 10,
+                    "bottom": 10,
+                    "left": 20,
+                    "right": 20
+                  },
+                  "background": [
+                    {
+                      "type": "solid",
+                      "color": "#FFFFFF"
+                    }
+                  ],
+                  "border": {
+                    "corner_radius": 12
+                  },
+                  "width": {
+                    "type": "wrap_content"
+                  }
                 }
               ]
             },
             {
               "type": "container",
-              "width": { "type": "match_parent" },
-              "height": { "type": "match_parent" },
               "orientation": "vertical",
-              "alignment_vertical": "bottom",
-              "paddings": { "left": 16, "right": 16, "bottom": 24 },
+              "width": {
+                "type": "match_parent"
+              },
+              "height": {
+                "type": "match_parent"
+              },
+              "content_alignment_vertical": "bottom",
+              "paddings": {
+                "left": 16,
+                "right": 16,
+                "bottom": 24
+              },
               "items": [
                 {
                   "type": "text",
                   "text": "@{howItWorksTitle}",
-                  "action": { "log_id": "how_it_works", "url": "nurbox://how-it-works" },
+                  "action": {
+                    "log_id": "how_it_works",
+                    "url": "nurbox://how-it-works"
+                  },
                   "font_size": 16,
                   "font_weight": "medium",
                   "text_color": "@{textColor}",
                   "text_alignment_horizontal": "center",
-                  "paddings": { "top": 14, "bottom": 14 },
-                  "background": [ { "type": "solid", "color": "@{surfaceColor}" } ],
-                  "corner_radius": 12,
-                  "margins": { "bottom": 12 },
-                  "width": { "type": "match_parent" }
+                  "text_alignment_vertical": "center",
+                  "paddings": {
+                    "top": 14,
+                    "bottom": 14
+                  },
+                  "background": [
+                    {
+                      "type": "solid",
+                      "color": "@{surfaceColor}"
+                    }
+                  ],
+                  "border": {
+                    "corner_radius": 12
+                  },
+                  "width": {
+                    "type": "match_parent"
+                  },
+                  "margins": {
+                    "bottom": 12
+                  }
                 },
                 {
                   "type": "text",
                   "text": "@{scanQrTitle}",
-                  "action": { "log_id": "scan_qr", "url": "nurbox://scan-qr" },
+                  "action": {
+                    "log_id": "scan_qr",
+                    "url": "nurbox://scan-qr"
+                  },
                   "font_size": 16,
                   "font_weight": "medium",
                   "text_color": "#FFFFFF",
                   "text_alignment_horizontal": "center",
-                  "paddings": { "top": 14, "bottom": 14 },
-                  "background": [ { "type": "solid", "color": "@{buttonColor}" } ],
-                  "corner_radius": 12,
-                  "width": { "type": "match_parent" }
+                  "text_alignment_vertical": "center",
+                  "paddings": {
+                    "top": 14,
+                    "bottom": 14
+                  },
+                  "background": [
+                    {
+                      "type": "solid",
+                      "color": "@{buttonColor}"
+                    }
+                  ],
+                  "border": {
+                    "corner_radius": 12
+                  },
+                  "width": {
+                    "type": "match_parent"
+                  }
                 }
               ]
             }
