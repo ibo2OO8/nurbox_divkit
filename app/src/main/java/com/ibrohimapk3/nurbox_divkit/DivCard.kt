@@ -2,12 +2,16 @@ package com.ibrohimapk3.nurbox_divkit
 
 import android.net.Uri
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.viewinterop.AndroidView
 import com.yandex.div.DivDataTag
 import com.yandex.div.coil.CoilDivImageLoader
@@ -73,5 +77,17 @@ fun DivCard(
         Div2View(divContext).apply { setData(divData, DivDataTag(asset)) }
     }
 
-    AndroidView(factory = { divView }, modifier = modifier)
+    // Отступы под системные панели передаём в DivKit-переменные insetTop / insetBottom (dp)
+    val density = LocalDensity.current
+    val insetTop = (WindowInsets.statusBars.getTop(density) / density.density).toInt()
+    val insetBottom = (WindowInsets.navigationBars.getBottom(density) / density.density).toInt()
+
+    AndroidView(
+        factory = { divView },
+        update = { view ->
+            view.setVariable("insetTop", insetTop.toString())
+            view.setVariable("insetBottom", insetBottom.toString())
+        },
+        modifier = modifier,
+    )
 }
