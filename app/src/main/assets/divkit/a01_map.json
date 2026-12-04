@@ -1,0 +1,83 @@
+{
+  "templates": {
+    "bottom_button": {
+      "type": "text",
+      "font_size": 16,
+      "font_weight": "medium",
+      "text_alignment_horizontal": "center",
+      "text_color": "#FFFFFF",
+      "paddings": { "top": 14, "bottom": 14, "left": 16, "right": 16 },
+      "background": [ { "type": "solid", "color": "@{buttonColor}" } ],
+      "corner_radius": 12,
+      "width": { "type": "match_parent" }
+    }
+  },
+  "card": {
+    "log_id": "a01_map",
+    "states": [
+      {
+        "state_id": 0,
+        "div": {
+          "type": "container",
+          "width": { "type": "match_parent" },
+          "height": { "type": "match_parent" },
+          "orientation": "overlap",
+          "items": [
+            {
+              "type": "container",
+              "width": { "type": "match_parent" },
+              "height": { "type": "match_parent" },
+              "alignment_horizontal": "center",
+              "alignment_vertical": "center",
+              "items": [
+                {
+                  "type": "text",
+                  "text": "map_placeholder",
+                  "text_color": "#9E9E9E",
+                  "font_size": 14
+                }
+              ]
+            },
+            {
+              "type": "container",
+              "width": { "type": "match_parent" },
+              "height": { "type": "match_parent" },
+              "orientation": "vertical",
+              "alignment_vertical": "bottom",
+              "paddings": { "left": 16, "right": 16, "bottom": 24 },
+              "items": [
+                {
+                  "type": "text",
+                  "text": "@{howItWorksTitle}",
+                  "action": { "log_id": "how_it_works", "url": "nurbox://how-it-works" },
+                  "font_size": 16,
+                  "font_weight": "medium",
+                  "text_color": "@{textColor}",
+                  "text_alignment_horizontal": "center",
+                  "paddings": { "top": 14, "bottom": 14 },
+                  "background": [ { "type": "solid", "color": "@{surfaceColor}" } ],
+                  "corner_radius": 12,
+                  "margins": { "bottom": 12 },
+                  "width": { "type": "match_parent" }
+                },
+                {
+                  "type": "text",
+                  "text": "@{scanQrTitle}",
+                  "action": { "log_id": "scan_qr", "url": "nurbox://scan-qr" },
+                  "font_size": 16,
+                  "font_weight": "medium",
+                  "text_color": "#FFFFFF",
+                  "text_alignment_horizontal": "center",
+                  "paddings": { "top": 14, "bottom": 14 },
+                  "background": [ { "type": "solid", "color": "@{buttonColor}" } ],
+                  "corner_radius": 12,
+                  "width": { "type": "match_parent" }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
