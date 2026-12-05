@@ -7,6 +7,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,6 +35,8 @@ fun NurboxApp() {
     val context = LocalContext.current
     // null — экран A01 «Карта», иначе A02 «Станция» с выбранной станцией
     var selectedStation by remember { mutableStateOf<String?>(null) }
+    // true — поверх текущего экрана открыт экран сканирования QR
+    var showScan by remember { mutableStateOf(false) }
 
     fun toast(text: String) = Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
 
@@ -41,18 +44,31 @@ fun NurboxApp() {
         when (url.host) {
             "station" -> selectedStation = url.getQueryParameter("id")
             "how-it-works" -> toast("Как это работает?")
-            "scan-qr" -> toast("Скан QR")
+            "scan-qr" -> showScan = true
             "profile" -> toast("Профиль")
             "locate" -> toast("Моё местоположение")
             "tariff" -> toast("Тариф")
         }
     }
 
-    BackHandler(enabled = selectedStation != null) { selectedStation = null }
+    // Назад сначала закрывает сканер, затем станцию
+    BackHandler(enabled = showScan || selectedStation != null) {
+        if (showScan) showScan = false else selectedStation = null
+    }
 
-    if (selectedStation == null) {
-        DivCard(asset = "a01_map", onAction = ::handle, modifier = Modifier.fillMaxSize())
-    } else {
-        DivCard(asset = "a02_station", onAction = ::handle, modifier = Modifier.fillMaxSize())
+    Box(modifier = Modifier.fillMaxSize()) {
+        if (selectedStation == null) {
+            DivCard(asset = "a01_map", onAction = ::handle, modifier = Modifier.fillMaxSize())
+        } else {
+            DivCard(asset = "a02_station", onAction = ::handle, modifier = Modifier.fillMaxSize())
+        }
+
+        if (showScan) {
+            ScanQrScreen(
+                onBack = { showScan = false },
+                onHelp = { toast("Где найти код?") },
+                onManualInput = { toast("Ввод кода вручную") },
+            )
+        }
     }
 }
