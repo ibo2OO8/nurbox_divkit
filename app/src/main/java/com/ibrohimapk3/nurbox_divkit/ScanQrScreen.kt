@@ -11,6 +11,8 @@ import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -48,9 +50,18 @@ fun ScanQrScreen(
         if (!hasCamera) permissionLauncher.launch(Manifest.permission.CAMERA)
     }
 
+    Box(modifier = Modifier.fillMaxSize()) {
+        if (hasCamera) {
+            CameraPreview(onCode = onCode, modifier = Modifier.fillMaxSize())
+        }
+        DivCard(
+            asset = "a03_scan",
+            onAction = onAction,
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
 }
 
-@androidx.annotation.OptIn(ExperimentalGetImage::class)
 @OptIn(ExperimentalGetImage::class)
 @Composable
 private fun CameraPreview(onCode: (String) -> Unit, modifier: Modifier = Modifier) {
