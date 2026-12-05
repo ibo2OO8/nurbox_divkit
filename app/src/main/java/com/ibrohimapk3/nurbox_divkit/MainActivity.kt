@@ -68,6 +68,15 @@ fun NurboxApp() {
                 onBack = { showScan = false },
                 onHelp = { toast("Где найти код?") },
                 onManualInput = { toast("Ввод кода вручную") },
+                onCode = { raw ->
+                    showScan = false
+                    val uri = Uri.parse(raw)
+                    if (uri.scheme == "nurbox" && uri.host == "station") {
+                        selectedStation = uri.getQueryParameter("id")
+                    } else {
+                        toast("Код: $raw")
+                    }
+                },
             )
         }
     }
