@@ -1,0 +1,129 @@
+{
+ "card": {
+  "log_id": "a03_footer",
+  "variables": [
+   {
+    "type": "color",
+    "name": "accentColor",
+    "value": "#FFCC00"
+   },
+   {
+    "type": "color",
+    "name": "textColor",
+    "value": "#14161A"
+   },
+   {
+    "type": "color",
+    "name": "secondaryTextColor",
+    "value": "#8A8F9C"
+   },
+   {
+    "type": "integer",
+    "name": "insetTop",
+    "value": 0
+   },
+   {
+    "type": "integer",
+    "name": "insetBottom",
+    "value": 0
+   },
+   {
+    "type": "string",
+    "name": "hintText",
+    "value": "Поместите код в рамку"
+   },
+   {
+    "type": "string",
+    "name": "manualButtonText",
+    "value": "Ввести код вручную"
+   }
+  ],
+  "states": [
+   {
+    "state_id": 0,
+    "div": {
+     "type": "container",
+     "orientation": "vertical",
+     "width": {
+      "type": "match_parent"
+     },
+     "height": {
+      "type": "match_parent"
+     },
+     "background": [
+      {
+       "type": "solid",
+       "color": "#FFFFFF"
+      }
+     ],
+     "paddings": {
+      "left": 20,
+      "right": 20,
+      "top": 16,
+      "bottom": "@{insetBottom + 16}"
+     },
+     "items": [
+      {
+       "type": "text",
+       "text": "@{hintText}",
+       "font_size": 14,
+       "text_color": "@{secondaryTextColor}",
+       "text_alignment_horizontal": "center",
+       "width": {
+        "type": "match_parent"
+       }
+      },
+      {
+       "type": "container",
+       "width": {
+        "type": "match_parent"
+       },
+       "height": {
+        "type": "fixed",
+        "value": 16
+       }
+      },
+      {
+       "type": "container",
+       "width": {
+        "type": "match_parent"
+       },
+       "height": {
+        "type": "fixed",
+        "value": 56
+       },
+       "content_alignment_horizontal": "center",
+       "content_alignment_vertical": "center",
+       "background": [
+        {
+         "type": "solid",
+         "color": "#F1F2F5"
+        }
+       ],
+       "border": {
+        "corner_radius": 16
+       },
+       "action": {
+        "log_id": "manual_code",
+        "url": "nurbox://manual-code"
+       },
+       "items": [
+        {
+         "type": "text",
+         "text": "@{manualButtonText}",
+         "font_size": 16,
+         "font_weight": "medium",
+         "text_color": "@{textColor}",
+         "text_alignment_horizontal": "center",
+         "width": {
+          "type": "match_parent"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
