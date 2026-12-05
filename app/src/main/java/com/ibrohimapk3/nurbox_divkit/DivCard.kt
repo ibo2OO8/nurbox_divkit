@@ -1,5 +1,6 @@
 package com.ibrohimapk3.nurbox_divkit
 
+import android.annotation.SuppressLint
 import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.WindowInsets
@@ -33,6 +34,7 @@ private const val APP_SCHEME = "nurbox"
  * Показывает DivKit-карточку из assets/divkit/<asset>.
  * Действия вида nurbox://... отдаются в [onAction], остальные обрабатывает DivKit.
  */
+@SuppressLint("ContextCastToActivity")
 @Composable
 fun DivCard(
     asset: String,

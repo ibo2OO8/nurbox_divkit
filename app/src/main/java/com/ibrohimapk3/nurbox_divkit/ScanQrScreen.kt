@@ -11,8 +11,6 @@ import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -26,19 +24,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
-import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.BarcodeScannerOptions
+import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
 
-/**
- * Экран сканирования: всё оформление берётся из DivKit (assets/divkit/a03_scan.json),
- * а камера — нативный слой под карточкой. Карточка прозрачна в области рамки,
- * поэтому через неё видно изображение с камеры.
- *
- * [onAction] получает nurbox://-действия из карточки (назад, помощь, ручной ввод).
- * [onCode] вызывается один раз с содержимым найденного QR-кода.
- */
 @Composable
 fun ScanQrScreen(
     onAction: (Uri) -> Unit,
@@ -48,7 +38,7 @@ fun ScanQrScreen(
     var hasCamera by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
-                PackageManager.PERMISSION_GRANTED
+                    PackageManager.PERMISSION_GRANTED
         )
     }
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -58,22 +48,9 @@ fun ScanQrScreen(
         if (!hasCamera) permissionLauncher.launch(Manifest.permission.CAMERA)
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        if (hasCamera) {
-            CameraPreview(onCode = onCode, modifier = Modifier.fillMaxSize())
-        }
-        DivCard(
-            asset = "a03_scan",
-            onAction = onAction,
-            modifier = Modifier.fillMaxSize(),
-        )
-    }
 }
 
-/**
- * Живое изображение с задней камеры и распознавание QR через ML Kit.
- * Как только код найден, вызывается [onCode] один раз.
- */
+@androidx.annotation.OptIn(ExperimentalGetImage::class)
 @OptIn(ExperimentalGetImage::class)
 @Composable
 private fun CameraPreview(onCode: (String) -> Unit, modifier: Modifier = Modifier) {
