@@ -65,9 +65,13 @@ fun NurboxApp() {
 
         if (showScan) {
             ScanQrScreen(
-                onBack = { showScan = false },
-                onHelp = { toast("Где найти код?") },
-                onManualInput = { toast("Ввод кода вручную") },
+                onAction = { url ->
+                    when (url.host) {
+                        "scan-back" -> showScan = false
+                        "scan-help" -> toast("Где найти код?")
+                        "manual-code" -> toast("Ввод кода вручную")
+                    }
+                },
                 onCode = { raw ->
                     showScan = false
                     val uri = Uri.parse(raw)
