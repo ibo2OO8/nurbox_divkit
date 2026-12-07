@@ -47,7 +47,7 @@ import java.util.concurrent.Executors
 
 private const val CAMERA_ASPECT = 329f / 404f
 
-private val HEADER_BODY_HEIGHT = 141.dp
+private val HEADER_BODY_HEIGHT =   141.dp
 
 @Composable
 fun ScanQrScreen(
