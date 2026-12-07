@@ -30,7 +30,7 @@
       {
         "type": "color",
         "name": "mapBackground",
-        "value": "#EEEEE6"
+        "value": "#FFFFFF"
       },
       {
         "type": "integer",

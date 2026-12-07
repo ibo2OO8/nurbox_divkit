@@ -73,7 +73,7 @@ fun ScanQrScreen(
         WindowInsets.statusBars.getTop(this).toDp()
     } + HEADER_BODY_HEIGHT
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    Column(modifier = Modifier.fillMaxSize().background(Color.White)) {
         DivCard(
             asset = "a03_header",
             onAction = onAction,
@@ -88,7 +88,7 @@ fun ScanQrScreen(
                 .padding(horizontal = 20.dp)
                 .aspectRatio(CAMERA_ASPECT)
                 .clip(RoundedCornerShape(16.dp))
-                .background(Color(0xFFF1F2F5)),
+                .background(Color.White),
         ) {
             if (hasCamera) {
                 CameraPreview(onCode = onCode, modifier = Modifier.fillMaxSize())
@@ -123,7 +123,10 @@ private fun CameraPreview(onCode: (String) -> Unit, modifier: Modifier = Modifie
         modifier = modifier,
         factory = { ctx ->
             val previewView = PreviewView(ctx).apply {
+                // TextureView вместо SurfaceView: до первого кадра показывает белый фон, а не чёрный
+                implementationMode = PreviewView.ImplementationMode.COMPATIBLE
                 scaleType = PreviewView.ScaleType.FILL_CENTER
+                setBackgroundColor(android.graphics.Color.WHITE)
             }
             val providerFuture = ProcessCameraProvider.getInstance(ctx)
             providerFuture.addListener({
