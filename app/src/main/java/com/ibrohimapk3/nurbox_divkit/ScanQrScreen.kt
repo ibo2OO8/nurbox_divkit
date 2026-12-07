@@ -45,22 +45,10 @@ import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
 import java.util.concurrent.Executors
 
-/** Макет: окно камеры 329×404 (отношение сторон), отступы по 20 dp, скругление 16 dp. */
 private const val CAMERA_ASPECT = 329f / 404f
 
-/** Высота шапки без статус-бара: кнопки, заголовок, подзаголовок и нижний отступ. */
 private val HEADER_BODY_HEIGHT = 141.dp
 
-/**
- * Экран сканирования. Весь UI — три карточки DivKit:
- *  - a03_header: белая шапка (кнопки, заголовок, подзаголовок);
- *  - a03_frame: прозрачный слой с жёлтыми уголками поверх окна камеры;
- *  - a03_footer: белый низ (подсказка и кнопка ручного ввода).
- * Нативно только окно камеры и распознавание QR, оно лежит между шапкой и низом.
- *
- * [onAction] получает nurbox://-действия из карточек (назад, помощь, ручной ввод).
- * [onCode] вызывается один раз с содержимым найденного QR-кода.
- */
 @Composable
 fun ScanQrScreen(
     onAction: (Uri) -> Unit,
@@ -122,10 +110,6 @@ fun ScanQrScreen(
     }
 }
 
-/**
- * Живое изображение с задней камеры и распознавание QR через ML Kit.
- * Анализ идёт в отдельном потоке, как только код найден, вызывается [onCode] один раз.
- */
 @OptIn(ExperimentalGetImage::class)
 @Composable
 private fun CameraPreview(onCode: (String) -> Unit, modifier: Modifier = Modifier) {
