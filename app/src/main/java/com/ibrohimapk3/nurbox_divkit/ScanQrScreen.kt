@@ -110,6 +110,7 @@ fun ScanQrScreen(
     }
 }
 
+@androidx.annotation.OptIn(ExperimentalGetImage::class)
 @OptIn(ExperimentalGetImage::class)
 @Composable
 private fun CameraPreview(onCode: (String) -> Unit, modifier: Modifier = Modifier) {
