@@ -1,0 +1,448 @@
+{
+ "card": {
+  "log_id": "a04_profile",
+  "variables": [
+   {
+    "type": "color",
+    "name": "accentColor",
+    "value": "#FFCC00"
+   },
+   {
+    "type": "color",
+    "name": "textColor",
+    "value": "#14161A"
+   },
+   {
+    "type": "color",
+    "name": "secondaryTextColor",
+    "value": "#8A8F9C"
+   },
+   {
+    "type": "color",
+    "name": "chipColor",
+    "value": "#F1F2F5"
+   },
+   {
+    "type": "integer",
+    "name": "insetTop",
+    "value": 0
+   },
+   {
+    "type": "integer",
+    "name": "insetBottom",
+    "value": 0
+   }
+  ],
+  "states": [
+   {
+    "state_id": 0,
+    "div": {
+     "type": "container",
+     "orientation": "vertical",
+     "width": {
+      "type": "match_parent"
+     },
+     "height": {
+      "type": "match_parent"
+     },
+     "background": [
+      {
+       "type": "solid",
+       "color": "#FFFFFF"
+      }
+     ],
+     "paddings": {
+      "left": 28,
+      "right": 28,
+      "top": "@{insetTop + 8}",
+      "bottom": "@{insetBottom}"
+     },
+     "items": [
+      {
+       "type": "container",
+       "orientation": "horizontal",
+       "width": {
+        "type": "match_parent"
+       },
+       "items": [
+        {
+         "type": "container",
+         "width": {
+          "type": "fixed",
+          "value": 40
+         },
+         "height": {
+          "type": "fixed",
+          "value": 40
+         },
+         "content_alignment_horizontal": "center",
+         "content_alignment_vertical": "center",
+         "background": [
+          {
+           "type": "solid",
+           "color": "@{chipColor}"
+          }
+         ],
+         "border": {
+          "corner_radius": 20
+         },
+         "action": {
+          "log_id": "profile_back",
+          "url": "nurbox://profile-back"
+         },
+         "items": [
+          {
+           "type": "image",
+           "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNDE2MUEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTkgMTJINU0xMiAxOWwtNy03IDctNyIvPjwvc3ZnPg==",
+           "width": {
+            "type": "fixed",
+            "value": 20
+           },
+           "height": {
+            "type": "fixed",
+            "value": 20
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "container",
+       "width": {
+        "type": "match_parent"
+       },
+       "height": {
+        "type": "fixed",
+        "value": 24
+       }
+      },
+      {
+       "type": "text",
+       "text": "Профиль",
+       "font_size": 28,
+       "text_color": "@{textColor}",
+       "font_weight": "bold"
+      },
+      {
+       "type": "container",
+       "width": {
+        "type": "match_parent"
+       },
+       "height": {
+        "type": "fixed",
+        "value": 6
+       }
+      },
+      {
+       "type": "text",
+       "text": "Аренды, чеки и настройки в одном месте",
+       "font_size": 14,
+       "text_color": "@{secondaryTextColor}"
+      },
+      {
+       "type": "container",
+       "width": {
+        "type": "match_parent"
+       },
+       "height": {
+        "type": "fixed",
+        "value": 26
+       }
+      },
+      {
+       "type": "container",
+       "orientation": "vertical",
+       "width": {
+        "type": "match_parent"
+       },
+       "background": [
+        {
+         "type": "solid",
+         "color": "@{chipColor}"
+        }
+       ],
+       "border": {
+        "corner_radius": 16
+       },
+       "paddings": {
+        "left": 17,
+        "right": 17,
+        "top": 18,
+        "bottom": 8
+       },
+       "items": [
+        {
+         "type": "container",
+         "width": {
+          "type": "fixed",
+          "value": 46
+         },
+         "height": {
+          "type": "fixed",
+          "value": 46
+         },
+         "content_alignment_horizontal": "center",
+         "content_alignment_vertical": "center",
+         "background": [
+          {
+           "type": "solid",
+           "color": "#FFCC00"
+          }
+         ],
+         "border": {
+          "corner_radius": 12
+         },
+         "items": [
+          {
+           "type": "image",
+           "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNDE2MUEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjgiIHI9IjQiLz48cGF0aCBkPSJNNCAyMXYtMWE2IDYgMCAwIDEgNi02aDRhNiA2IDAgMCAxIDYgNnYxIi8+PC9zdmc+",
+           "width": {
+            "type": "fixed",
+            "value": 22
+           },
+           "height": {
+            "type": "fixed",
+            "value": 22
+           }
+          }
+         ]
+        },
+        {
+         "type": "container",
+         "width": {
+          "type": "match_parent"
+         },
+         "height": {
+          "type": "fixed",
+          "value": 12
+         }
+        },
+        {
+         "type": "text",
+         "text": "Войдите в Nurbox",
+         "font_size": 18,
+         "text_color": "@{textColor}",
+         "font_weight": "bold"
+        },
+        {
+         "type": "container",
+         "width": {
+          "type": "match_parent"
+         },
+         "height": {
+          "type": "fixed",
+          "value": 4
+         }
+        },
+        {
+         "type": "text",
+         "text": "Чтобы видеть аренды и чеки",
+         "font_size": 14,
+         "text_color": "@{secondaryTextColor}"
+        },
+        {
+         "type": "container",
+         "width": {
+          "type": "match_parent"
+         },
+         "height": {
+          "type": "fixed",
+          "value": 18
+         }
+        },
+        {
+         "type": "container",
+         "width": {
+          "type": "match_parent"
+         },
+         "height": {
+          "type": "fixed",
+          "value": 44
+         },
+         "content_alignment_horizontal": "center",
+         "content_alignment_vertical": "center",
+         "background": [
+          {
+           "type": "solid",
+           "color": "#FFCC00"
+          }
+         ],
+         "border": {
+          "corner_radius": 12
+         },
+         "items": [
+          {
+           "type": "text",
+           "text": "Войти по номеру",
+           "font_size": 16,
+           "text_color": "@{textColor}",
+           "font_weight": "bold",
+           "text_alignment_horizontal": "center",
+           "width": {
+            "type": "match_parent"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "Другое",
+       "font_size": 13,
+       "text_color": "@{secondaryTextColor}",
+       "margins": {
+        "top": 30
+       }
+      },
+      {
+       "type": "container",
+       "orientation": "horizontal",
+       "width": {
+        "type": "match_parent"
+       },
+       "height": {
+        "type": "fixed",
+        "value": 58
+       },
+       "content_alignment_vertical": "center",
+       "items": [
+        {
+         "type": "text",
+         "text": "История аренды",
+         "font_size": 16,
+         "text_color": "@{textColor}",
+         "width": {
+          "type": "match_parent",
+          "weight": 1
+         }
+        },
+        {
+         "type": "image",
+         "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNDE2MUEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOSA2bDYgNi02IDYiLz48L3N2Zz4=",
+         "width": {
+          "type": "fixed",
+          "value": 20
+         },
+         "height": {
+          "type": "fixed",
+          "value": 20
+         }
+        }
+       ]
+      },
+      {
+       "type": "container",
+       "orientation": "horizontal",
+       "width": {
+        "type": "match_parent"
+       },
+       "height": {
+        "type": "fixed",
+        "value": 58
+       },
+       "content_alignment_vertical": "center",
+       "items": [
+        {
+         "type": "text",
+         "text": "Помощь",
+         "font_size": 16,
+         "text_color": "@{textColor}",
+         "width": {
+          "type": "match_parent",
+          "weight": 1
+         }
+        },
+        {
+         "type": "image",
+         "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNDE2MUEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOSA2bDYgNi02IDYiLz48L3N2Zz4=",
+         "width": {
+          "type": "fixed",
+          "value": 20
+         },
+         "height": {
+          "type": "fixed",
+          "value": 20
+         }
+        }
+       ]
+      },
+      {
+       "type": "container",
+       "orientation": "horizontal",
+       "width": {
+        "type": "match_parent"
+       },
+       "height": {
+        "type": "fixed",
+        "value": 58
+       },
+       "content_alignment_vertical": "center",
+       "items": [
+        {
+         "type": "text",
+         "text": "О приложении",
+         "font_size": 16,
+         "text_color": "@{textColor}",
+         "width": {
+          "type": "match_parent",
+          "weight": 1
+         }
+        },
+        {
+         "type": "image",
+         "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNDE2MUEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOSA2bDYgNi02IDYiLz48L3N2Zz4=",
+         "width": {
+          "type": "fixed",
+          "value": 20
+         },
+         "height": {
+          "type": "fixed",
+          "value": 20
+         }
+        }
+       ]
+      },
+      {
+       "type": "container",
+       "orientation": "horizontal",
+       "width": {
+        "type": "match_parent"
+       },
+       "height": {
+        "type": "fixed",
+        "value": 58
+       },
+       "content_alignment_vertical": "center",
+       "items": [
+        {
+         "type": "text",
+         "text": "Стать партнёром",
+         "font_size": 16,
+         "text_color": "@{textColor}",
+         "width": {
+          "type": "match_parent",
+          "weight": 1
+         }
+        },
+        {
+         "type": "image",
+         "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNDE2MUEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOSA2bDYgNi02IDYiLz48L3N2Zz4=",
+         "width": {
+          "type": "fixed",
+          "value": 20
+         },
+         "height": {
+          "type": "fixed",
+          "value": 20
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

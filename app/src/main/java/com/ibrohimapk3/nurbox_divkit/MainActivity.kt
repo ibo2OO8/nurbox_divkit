@@ -38,6 +38,8 @@ fun NurboxApp() {
     var selectedStation by remember { mutableStateOf<String?>(null) }
     // true — поверх текущего экрана открыт экран сканирования QR
     var showScan by remember { mutableStateOf(false) }
+    // true — поверх карты открыт экран профиля
+    var showProfile by remember { mutableStateOf(false) }
 
     fun toast(text: String) = Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
 
@@ -46,15 +48,20 @@ fun NurboxApp() {
             "station" -> selectedStation = url.getQueryParameter("id")
             "how-it-works" -> toast("Как это работает?")
             "scan-qr" -> showScan = true
-            "profile" -> toast("Профиль")
+            "profile" -> showProfile = true
+            "profile-back" -> showProfile = false
             "locate" -> toast("Моё местоположение")
             "tariff" -> toast("Тариф")
         }
     }
 
-    // Назад сначала закрывает сканер, затем станцию
-    BackHandler(enabled = showScan || selectedStation != null) {
-        if (showScan) showScan = false else selectedStation = null
+    // Назад закрывает верхний экран: сканер, затем профиль, затем станцию
+    BackHandler(enabled = showScan || showProfile || selectedStation != null) {
+        when {
+            showScan -> showScan = false
+            showProfile -> showProfile = false
+            else -> selectedStation = null
+        }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -83,6 +90,10 @@ fun NurboxApp() {
                     }
                 },
             )
+        }
+
+        if (showProfile) {
+            DivCard(asset = "a04_profile", onAction = ::handle, modifier = Modifier.fillMaxSize())
         }
     }
 }
