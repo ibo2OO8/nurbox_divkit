@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,6 +40,8 @@ fun NurboxApp() {
     var showScan by remember { mutableStateOf(false) }
     // true — поверх карты открыт экран профиля
     var showProfile by remember { mutableStateOf(false) }
+    // true — поверх профиля открыт экран входа по номеру телефона
+    var showLogin by remember { mutableStateOf(false) }
 
     fun handle(url: Uri) {
         when (url.host) {
@@ -46,13 +49,15 @@ fun NurboxApp() {
             "scan-qr" -> showScan = true
             "profile" -> showProfile = true
             "profile-back" -> showProfile = false
+            "login" -> showLogin = true
         }
     }
 
-    // Назад закрывает верхний экран: сканер, затем профиль, затем станцию
-    BackHandler(enabled = showScan || showProfile || selectedStation != null) {
+    // Назад закрывает верхний экран: сканер, вход, профиль, затем станцию
+    BackHandler(enabled = showScan || showLogin || showProfile || selectedStation != null) {
         when {
             showScan -> showScan = false
+            showLogin -> showLogin = false
             showProfile -> showProfile = false
             else -> selectedStation = null
         }
@@ -82,6 +87,15 @@ fun NurboxApp() {
 
         if (showProfile) {
             DivCard(asset = "a04_profile", onAction = ::handle, modifier = Modifier.fillMaxSize())
+        }
+
+        if (showLogin) {
+            // imePadding поднимает кнопку «Получить код» над клавиатурой телефона
+            DivCard(
+                asset = "a05_login",
+                onAction = ::handle,
+                modifier = Modifier.fillMaxSize().imePadding(),
+            )
         }
     }
 }

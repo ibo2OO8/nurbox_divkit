@@ -283,7 +283,11 @@
             "type": "match_parent"
            }
           }
-         ]
+         ],
+         "action": {
+          "log_id": "login",
+          "url": "nurbox://login"
+         }
         }
        ]
       },
