@@ -163,8 +163,8 @@
         "top": 10
        },
        "paddings": {
-        "left": 18,
-        "right": 18
+        "left": 0,
+        "right": 0
        },
        "content_alignment_vertical": "center",
        "background": [
@@ -178,30 +178,57 @@
        },
        "items": [
         {
-         "type": "text",
-         "text": "+992",
-         "font_size": 17,
-         "text_color": "@{textColor}",
-         "font_weight": "medium"
-        },
-        {
          "type": "container",
+         "orientation": "horizontal",
          "width": {
-          "type": "fixed",
-          "value": 1
+          "type": "match_parent",
+          "weight": 30
          },
          "height": {
-          "type": "fixed",
-          "value": 33
+          "type": "match_parent"
          },
-         "margins": {
-          "left": 15,
-          "right": 18
-         },
-         "background": [
+         "content_alignment_vertical": "center",
+         "items": [
           {
-           "type": "solid",
-           "color": "#D8DDE3"
+           "type": "text",
+           "text": "+992",
+           "font_size": 17,
+           "text_color": "@{textColor}",
+           "font_weight": "medium",
+           "margins": {
+            "left": 18
+           }
+          },
+          {
+           "type": "container",
+           "width": {
+            "type": "match_parent",
+            "weight": 1
+           },
+           "height": {
+            "type": "fixed",
+            "value": 1
+           }
+          },
+          {
+           "type": "container",
+           "width": {
+            "type": "fixed",
+            "value": 1
+           },
+           "height": {
+            "type": "fixed",
+            "value": 33
+           },
+           "margins": {
+            "right": 19
+           },
+           "background": [
+            {
+             "type": "solid",
+             "color": "#D8DDE3"
+            }
+           ]
           }
          ]
         },
@@ -218,7 +245,7 @@
          "max_length": 9,
          "width": {
           "type": "match_parent",
-          "weight": 1
+          "weight": 70
          },
          "height": {
           "type": "match_parent"
@@ -226,7 +253,7 @@
          "text_alignment_vertical": "center",
          "paddings": {
           "left": 0,
-          "right": 0,
+          "right": 18,
           "top": 0,
           "bottom": 0
          },
