@@ -50,6 +50,7 @@ fun NurboxApp() {
             "profile" -> showProfile = true
             "profile-back" -> showProfile = false
             "login" -> showLogin = true
+            "login-back" -> showLogin = false
         }
     }
 
