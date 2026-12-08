@@ -182,7 +182,7 @@
          "orientation": "horizontal",
          "width": {
           "type": "match_parent",
-          "weight": 30
+          "weight": 35
          },
          "height": {
           "type": "match_parent"
@@ -197,7 +197,12 @@
            "font_weight": "medium",
            "margins": {
             "left": 18
-           }
+           },
+           "width": {
+            "type": "fixed",
+            "value": 56
+           },
+           "max_lines": 1
           },
           {
            "type": "container",
@@ -245,7 +250,7 @@
          "max_length": 9,
          "width": {
           "type": "match_parent",
-          "weight": 70
+          "weight": 65
          },
          "height": {
           "type": "match_parent"
