@@ -1,0 +1,455 @@
+{
+ "card": {
+  "log_id": "a06_code",
+  "variables": [
+   {
+    "type": "color",
+    "name": "accentColor",
+    "value": "#FFCC00"
+   },
+   {
+    "type": "color",
+    "name": "textColor",
+    "value": "#182433"
+   },
+   {
+    "type": "color",
+    "name": "secondaryTextColor",
+    "value": "#5C6A7A"
+   },
+   {
+    "type": "color",
+    "name": "chipColor",
+    "value": "#F3F4F6"
+   },
+   {
+    "type": "integer",
+    "name": "insetTop",
+    "value": 0
+   },
+   {
+    "type": "integer",
+    "name": "insetBottom",
+    "value": 0
+   },
+   {
+    "type": "string",
+    "name": "phoneText",
+    "value": "+992 90 123 45 67"
+   },
+   {
+    "type": "string",
+    "name": "d1",
+    "value": ""
+   },
+   {
+    "type": "string",
+    "name": "d2",
+    "value": ""
+   },
+   {
+    "type": "string",
+    "name": "d3",
+    "value": ""
+   },
+   {
+    "type": "string",
+    "name": "d4",
+    "value": ""
+   }
+  ],
+  "states": [
+   {
+    "state_id": 0,
+    "div": {
+     "type": "container",
+     "orientation": "vertical",
+     "width": {
+      "type": "match_parent"
+     },
+     "height": {
+      "type": "match_parent"
+     },
+     "background": [
+      {
+       "type": "solid",
+       "color": "#FFFFFF"
+      }
+     ],
+     "paddings": {
+      "left": 18,
+      "right": 18,
+      "top": "@{insetTop + 8}",
+      "bottom": "@{insetBottom + 24}"
+     },
+     "items": [
+      {
+       "type": "container",
+       "orientation": "horizontal",
+       "width": {
+        "type": "match_parent"
+       },
+       "items": [
+        {
+         "type": "container",
+         "width": {
+          "type": "fixed",
+          "value": 40
+         },
+         "height": {
+          "type": "fixed",
+          "value": 40
+         },
+         "content_alignment_horizontal": "center",
+         "content_alignment_vertical": "center",
+         "background": [
+          {
+           "type": "solid",
+           "color": "@{chipColor}"
+          }
+         ],
+         "border": {
+          "corner_radius": 20
+         },
+         "action": {
+          "log_id": "code_back",
+          "url": "nurbox://code-back"
+         },
+         "items": [
+          {
+           "type": "image",
+           "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNDE2MUEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTkgMTJINU0xMiAxOWwtNy03IDctNyIvPjwvc3ZnPg==",
+           "width": {
+            "type": "fixed",
+            "value": 20
+           },
+           "height": {
+            "type": "fixed",
+            "value": 20
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "container",
+       "width": {
+        "type": "match_parent"
+       },
+       "height": {
+        "type": "fixed",
+        "value": 24
+       }
+      },
+      {
+       "type": "text",
+       "text": "Введите код",
+       "font_size": 26,
+       "text_color": "@{textColor}",
+       "font_weight": "bold"
+      },
+      {
+       "type": "text",
+       "text": "Отправили SMS на @{phoneText}",
+       "font_size": 16,
+       "text_color": "@{secondaryTextColor}",
+       "margins": {
+        "top": 8
+       }
+      },
+      {
+       "type": "text",
+       "text": "Код из SMS",
+       "font_size": 14,
+       "text_color": "@{textColor}",
+       "font_weight": "bold",
+       "margins": {
+        "top": 40
+       }
+      },
+      {
+       "type": "container",
+       "orientation": "horizontal",
+       "width": {
+        "type": "match_parent"
+       },
+       "margins": {
+        "top": 12
+       },
+       "items": [
+        {
+         "type": "container",
+         "width": {
+          "type": "match_parent",
+          "weight": 1
+         },
+         "height": {
+          "type": "fixed",
+          "value": 64
+         },
+         "margins": {
+          "left": 0
+         },
+         "background": [
+          {
+           "type": "solid",
+           "color": "@{chipColor}"
+          }
+         ],
+         "border": {
+          "corner_radius": 14
+         },
+         "content_alignment_horizontal": "center",
+         "content_alignment_vertical": "center",
+         "items": [
+          {
+           "type": "input",
+           "text_variable": "d1",
+           "keyboard_type": "number",
+           "max_length": 1,
+           "font_size": 26,
+           "font_weight": "bold",
+           "text_color": "@{textColor}",
+           "text_alignment_horizontal": "center",
+           "text_alignment_vertical": "center",
+           "width": {
+            "type": "match_parent"
+           },
+           "height": {
+            "type": "match_parent"
+           },
+           "background": [
+            {
+             "type": "solid",
+             "color": "#00000000"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "container",
+         "width": {
+          "type": "match_parent",
+          "weight": 1
+         },
+         "height": {
+          "type": "fixed",
+          "value": 64
+         },
+         "margins": {
+          "left": 10
+         },
+         "background": [
+          {
+           "type": "solid",
+           "color": "@{chipColor}"
+          }
+         ],
+         "border": {
+          "corner_radius": 14
+         },
+         "content_alignment_horizontal": "center",
+         "content_alignment_vertical": "center",
+         "items": [
+          {
+           "type": "input",
+           "text_variable": "d2",
+           "keyboard_type": "number",
+           "max_length": 1,
+           "font_size": 26,
+           "font_weight": "bold",
+           "text_color": "@{textColor}",
+           "text_alignment_horizontal": "center",
+           "text_alignment_vertical": "center",
+           "width": {
+            "type": "match_parent"
+           },
+           "height": {
+            "type": "match_parent"
+           },
+           "background": [
+            {
+             "type": "solid",
+             "color": "#00000000"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "container",
+         "width": {
+          "type": "match_parent",
+          "weight": 1
+         },
+         "height": {
+          "type": "fixed",
+          "value": 64
+         },
+         "margins": {
+          "left": 10
+         },
+         "background": [
+          {
+           "type": "solid",
+           "color": "@{chipColor}"
+          }
+         ],
+         "border": {
+          "corner_radius": 14
+         },
+         "content_alignment_horizontal": "center",
+         "content_alignment_vertical": "center",
+         "items": [
+          {
+           "type": "input",
+           "text_variable": "d3",
+           "keyboard_type": "number",
+           "max_length": 1,
+           "font_size": 26,
+           "font_weight": "bold",
+           "text_color": "@{textColor}",
+           "text_alignment_horizontal": "center",
+           "text_alignment_vertical": "center",
+           "width": {
+            "type": "match_parent"
+           },
+           "height": {
+            "type": "match_parent"
+           },
+           "background": [
+            {
+             "type": "solid",
+             "color": "#00000000"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "container",
+         "width": {
+          "type": "match_parent",
+          "weight": 1
+         },
+         "height": {
+          "type": "fixed",
+          "value": 64
+         },
+         "margins": {
+          "left": 10
+         },
+         "background": [
+          {
+           "type": "solid",
+           "color": "@{chipColor}"
+          }
+         ],
+         "border": {
+          "corner_radius": 14
+         },
+         "content_alignment_horizontal": "center",
+         "content_alignment_vertical": "center",
+         "items": [
+          {
+           "type": "input",
+           "text_variable": "d4",
+           "keyboard_type": "number",
+           "max_length": 1,
+           "font_size": 26,
+           "font_weight": "bold",
+           "text_color": "@{textColor}",
+           "text_alignment_horizontal": "center",
+           "text_alignment_vertical": "center",
+           "width": {
+            "type": "match_parent"
+           },
+           "height": {
+            "type": "match_parent"
+           },
+           "background": [
+            {
+             "type": "solid",
+             "color": "#00000000"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "Отправить код повторно через 0:45",
+       "font_size": 14,
+       "text_color": "@{secondaryTextColor}",
+       "margins": {
+        "top": 14
+       }
+      },
+      {
+       "type": "text",
+       "text": "Изменить номер",
+       "font_size": 14,
+       "text_color": "@{textColor}",
+       "font_weight": "bold",
+       "margins": {
+        "top": 14
+       },
+       "action": {
+        "log_id": "code_change_number",
+        "url": "nurbox://code-change-number"
+       }
+      },
+      {
+       "type": "container",
+       "width": {
+        "type": "match_parent"
+       },
+       "height": {
+        "type": "match_parent",
+        "weight": 1
+       }
+      },
+      {
+       "type": "container",
+       "width": {
+        "type": "match_parent"
+       },
+       "height": {
+        "type": "fixed",
+        "value": 54
+       },
+       "content_alignment_horizontal": "center",
+       "content_alignment_vertical": "center",
+       "background": [
+        {
+         "type": "solid",
+         "color": "#FFCC00"
+        }
+       ],
+       "border": {
+        "corner_radius": 16
+       },
+       "items": [
+        {
+         "type": "text",
+         "text": "Подтвердить",
+         "font_size": 17,
+         "text_color": "@{textColor}",
+         "font_weight": "bold",
+         "text_alignment_horizontal": "center",
+         "width": {
+          "type": "match_parent"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -42,6 +42,8 @@ fun NurboxApp() {
     var showProfile by remember { mutableStateOf(false) }
     // true — поверх профиля открыт экран входа по номеру телефона
     var showLogin by remember { mutableStateOf(false) }
+    // true — поверх входа открыт экран ввода кода из SMS
+    var showCode by remember { mutableStateOf(false) }
 
     fun handle(url: Uri) {
         when (url.host) {
@@ -51,13 +53,16 @@ fun NurboxApp() {
             "profile-back" -> showProfile = false
             "login" -> showLogin = true
             "login-back" -> showLogin = false
+            "get-code" -> showCode = true
+            "code-back", "code-change-number" -> showCode = false
         }
     }
 
     // Назад закрывает верхний экран: сканер, вход, профиль, затем станцию
-    BackHandler(enabled = showScan || showLogin || showProfile || selectedStation != null) {
+    BackHandler(enabled = showScan || showCode || showLogin || showProfile || selectedStation != null) {
         when {
             showScan -> showScan = false
+            showCode -> showCode = false
             showLogin -> showLogin = false
             showProfile -> showProfile = false
             else -> selectedStation = null
@@ -94,6 +99,14 @@ fun NurboxApp() {
             // imePadding поднимает кнопку «Получить код» над клавиатурой телефона
             DivCard(
                 asset = "a05_login",
+                onAction = ::handle,
+                modifier = Modifier.fillMaxSize().imePadding(),
+            )
+        }
+
+        if (showCode) {
+            DivCard(
+                asset = "a06_code",
                 onAction = ::handle,
                 modifier = Modifier.fillMaxSize().imePadding(),
             )

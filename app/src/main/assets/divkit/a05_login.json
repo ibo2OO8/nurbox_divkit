@@ -322,7 +322,11 @@
           "type": "match_parent"
          }
         }
-       ]
+       ],
+       "action": {
+        "log_id": "get_code",
+        "url": "nurbox://get-code"
+       }
       }
      ]
     }
