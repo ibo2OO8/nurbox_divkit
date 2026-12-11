@@ -44,6 +44,8 @@ fun NurboxApp() {
     var showLogin by remember { mutableStateOf(false) }
     // true — поверх входа открыт экран ввода кода из SMS
     var showCode by remember { mutableStateOf(false) }
+    // true — после сканирования любого QR открыт экран «Взять пауэрбанк»
+    var showRent by remember { mutableStateOf(false) }
 
     fun handle(url: Uri) {
         when (url.host) {
@@ -59,8 +61,9 @@ fun NurboxApp() {
     }
 
     // Назад закрывает верхний экран: сканер, вход, профиль, затем станцию
-    BackHandler(enabled = showScan || showCode || showLogin || showProfile || selectedStation != null) {
+    BackHandler(enabled = showRent || showScan || showCode || showLogin || showProfile || selectedStation != null) {
         when {
+            showRent -> showRent = false
             showScan -> showScan = false
             showCode -> showCode = false
             showLogin -> showLogin = false
@@ -81,12 +84,10 @@ fun NurboxApp() {
                 onAction = { url ->
                     if (url.host == "scan-back") showScan = false
                 },
-                onCode = { raw ->
+                // Конкретного формата QR пока нет — любой код открывает экран аренды
+                onCode = {
                     showScan = false
-                    val uri = Uri.parse(raw)
-                    if (uri.scheme == "nurbox" && uri.host == "station") {
-                        selectedStation = uri.getQueryParameter("id")
-                    }
+                    showRent = true
                 },
             )
         }
@@ -110,6 +111,10 @@ fun NurboxApp() {
                 onAction = ::handle,
                 modifier = Modifier.fillMaxSize().imePadding(),
             )
+        }
+
+        if (showRent) {
+            DivCard(asset = "a07_rent", onAction = ::handle, modifier = Modifier.fillMaxSize())
         }
     }
 }
