@@ -30,7 +30,7 @@
       {
         "type": "color",
         "name": "mapBackground",
-        "value": "#FFFFFF"
+        "value": "#DFE8CC"
       },
       {
         "type": "integer",
@@ -120,7 +120,7 @@
                   "background": [
                     {
                       "type": "solid",
-                      "color": "#DFE8CC"
+                      "color": "#CBDDB0"
                     }
                   ],
                   "border": {
