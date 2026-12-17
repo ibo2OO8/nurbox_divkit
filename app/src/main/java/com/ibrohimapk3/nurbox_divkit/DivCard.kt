@@ -72,7 +72,7 @@ fun DivCard(
         }
         val configuration = DivConfiguration.Builder(CoilDivImageLoader(activity))
             .actionHandler(handler)
-            .visualErrorsEnabled(true)
+            .visualErrorsEnabled(false)
             .build()
         val divContext = Div2Context(
             baseContext = activity,
