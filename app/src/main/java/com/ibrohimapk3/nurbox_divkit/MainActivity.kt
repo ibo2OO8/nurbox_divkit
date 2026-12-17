@@ -10,13 +10,17 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import com.ibrohimapk3.nurbox_divkit.ui.theme.Nurbox_divkitTheme
 
 class MainActivity : ComponentActivity() {
@@ -47,6 +51,22 @@ fun NurboxApp() {
     // true — после сканирования любого QR открыт экран «Взять пауэрбанк»
     var showRent by remember { mutableStateOf(false) }
 
+    // Нативная карта maplibre под всеми DivKit-экранами; тап по маркеру открывает станцию
+    val nurboxMap = rememberNurboxMap(onStation = { id -> selectedStation = id })
+
+    val density = LocalDensity.current
+    val statusBarDp = (WindowInsets.statusBars.getTop(density) / density.density).toInt()
+    LaunchedEffect(statusBarDp) { nurboxMap.setTopInsetDp(statusBarDp) }
+
+    // Карта следует за приложением: станция в фокусе, под нижней панелью — сдвиг, на экране аренды маркеры скрыты
+    LaunchedEffect(selectedStation, showRent) {
+        nurboxMap.focus(
+            stationId = selectedStation,
+            sheetOpen = selectedStation != null || showRent,
+            stationsVisible = !showRent,
+        )
+    }
+
     fun handle(url: Uri) {
         when (url.host) {
             "station" -> selectedStation = url.getQueryParameter("id")
@@ -73,10 +93,25 @@ fun NurboxApp() {
     }
 
     Box(modifier = Modifier.fillMaxSize().background(Color.White)) {
-        if (selectedStation == null) {
-            DivCard(asset = "a01_map", onAction = ::handle, modifier = Modifier.fillMaxSize())
-        } else {
-            DivCard(asset = "a02_station", onAction = ::handle, modifier = Modifier.fillMaxSize())
+        NurboxMapLayer(nurboxMap, modifier = Modifier.fillMaxSize())
+
+        // Карточки поверх карты прозрачные, кроме кнопок и панелей — остальные касания уходят карте
+        if (!showRent) {
+            if (selectedStation == null) {
+                DivCard(
+                    asset = "a01_map",
+                    onAction = ::handle,
+                    modifier = Modifier.fillMaxSize(),
+                    touchPassthrough = nurboxMap.mapView,
+                )
+            } else {
+                DivCard(
+                    asset = "a02_station",
+                    onAction = ::handle,
+                    modifier = Modifier.fillMaxSize(),
+                    touchPassthrough = nurboxMap.mapView,
+                )
+            }
         }
 
         if (showScan) {
@@ -114,7 +149,12 @@ fun NurboxApp() {
         }
 
         if (showRent) {
-            DivCard(asset = "a07_rent", onAction = ::handle, modifier = Modifier.fillMaxSize())
+            DivCard(
+                asset = "a07_rent",
+                onAction = ::handle,
+                modifier = Modifier.fillMaxSize(),
+                touchPassthrough = nurboxMap.mapView,
+            )
         }
     }
 }

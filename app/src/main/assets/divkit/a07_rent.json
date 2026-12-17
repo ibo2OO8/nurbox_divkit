@@ -23,11 +23,6 @@
         "value": "#F3F4F6"
       },
       {
-        "type": "color",
-        "name": "mapBackground",
-        "value": "#DFE8CC"
-      },
-      {
         "type": "integer",
         "name": "insetTop",
         "value": 0
@@ -95,12 +90,6 @@
           "height": {
             "type": "match_parent"
           },
-          "background": [
-            {
-              "type": "solid",
-              "color": "@{mapBackground}"
-            }
-          ],
           "items": [
             {
               "type": "container",
