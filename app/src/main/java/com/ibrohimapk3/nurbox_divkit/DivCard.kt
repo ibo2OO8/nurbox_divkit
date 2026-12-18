@@ -51,6 +51,7 @@ fun DivCard(
     onAction: (Uri) -> Unit,
     modifier: Modifier = Modifier,
     touchPassthrough: View? = null,
+    variables: Map<String, String> = emptyMap(),
 ) {
     val activity = LocalContext.current as ComponentActivity
     val currentOnAction by rememberUpdatedState(onAction)
@@ -106,6 +107,7 @@ fun DivCard(
             frame.target = touchPassthrough
             divView.setVariable("insetTop", insetTop.toString())
             divView.setVariable("insetBottom", insetBottom.toString())
+            variables.forEach { (name, value) -> divView.setVariable(name, value) }
         },
         modifier = modifier,
     )

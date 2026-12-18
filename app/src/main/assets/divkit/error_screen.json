@@ -1,0 +1,141 @@
+{
+  "templates": {
+    "ErrorScreen": {
+      "type": "container",
+      "orientation": "vertical",
+      "width": { "type": "match_parent" },
+      "height": { "type": "match_parent" },
+      "background": [
+        { "type": "solid", "color": "#FFFFFF" }
+      ],
+      "paddings": {
+        "left": 20,
+        "right": 20,
+        "top": "@{insetTop + 8}",
+        "bottom": "@{insetBottom + 24}"
+      },
+      "items": [
+        {
+          "type": "container",
+          "width": { "type": "fixed", "value": 40 },
+          "height": { "type": "fixed", "value": 40 },
+          "content_alignment_horizontal": "center",
+          "content_alignment_vertical": "center",
+          "background": [
+            { "type": "solid", "color": "#F3F4F6" }
+          ],
+          "border": { "corner_radius": 20 },
+          "action": {
+            "log_id": "error_back",
+            "url": "@{backActionUrl}"
+          },
+          "items": [
+            {
+              "type": "image",
+              "image_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNDE2MUEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTkgMTJINU0xMiAxOWwtNy03IDctNyIvPjwvc3ZnPg==",
+              "width": { "type": "fixed", "value": 20 },
+              "height": { "type": "fixed", "value": 20 }
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "width": { "type": "match_parent" },
+          "height": { "type": "fixed", "value": 24 }
+        },
+        {
+          "type": "text",
+          "$text": "title",
+          "font_size": 26,
+          "text_color": "#182433",
+          "font_weight": "bold"
+        },
+        {
+          "type": "text",
+          "$text": "subtitle",
+          "font_size": 16,
+          "text_color": "#5C6A7A",
+          "margins": { "top": 8 }
+        },
+        {
+          "type": "text",
+          "$text": "details",
+          "font_size": 14,
+          "text_color": "#5C6A7A",
+          "margins": { "top": 64 }
+        },
+        {
+          "type": "text",
+          "$text": "secondaryText",
+          "font_size": 14,
+          "text_color": "#182433",
+          "font_weight": "bold",
+          "margins": { "top": 24 },
+          "action": {
+            "log_id": "error_secondary",
+            "url": "@{secondaryActionUrl}"
+          }
+        },
+        {
+          "type": "container",
+          "width": { "type": "match_parent" },
+          "height": { "type": "match_parent", "weight": 1 }
+        },
+        {
+          "type": "container",
+          "width": { "type": "match_parent" },
+          "height": { "type": "fixed", "value": 54 },
+          "content_alignment_horizontal": "center",
+          "content_alignment_vertical": "center",
+          "background": [
+            { "type": "solid", "color": "#FFCC00" }
+          ],
+          "border": { "corner_radius": 16 },
+          "action": {
+            "log_id": "error_primary",
+            "url": "@{primaryActionUrl}"
+          },
+          "items": [
+            {
+              "type": "text",
+              "$text": "buttonText",
+              "font_size": 17,
+              "text_color": "#182433",
+              "font_weight": "bold",
+              "text_alignment_horizontal": "center",
+              "width": { "type": "match_parent" }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "card": {
+    "log_id": "error_screen",
+    "variables": [
+      { "type": "integer", "name": "insetTop", "value": 0 },
+      { "type": "integer", "name": "insetBottom", "value": 0 },
+      { "type": "string", "name": "errorTitle", "value": "Ошибка" },
+      { "type": "string", "name": "errorSubtitle", "value": "Попробуйте ещё раз" },
+      { "type": "string", "name": "errorDetails", "value": "" },
+      { "type": "string", "name": "secondaryActionText", "value": "" },
+      { "type": "string", "name": "primaryButtonText", "value": "Назад" },
+      { "type": "string", "name": "backActionUrl", "value": "nurbox://error-back" },
+      { "type": "string", "name": "secondaryActionUrl", "value": "nurbox://error-back" },
+      { "type": "string", "name": "primaryActionUrl", "value": "nurbox://error-back" }
+    ],
+    "states": [
+      {
+        "state_id": 0,
+        "div": {
+          "type": "ErrorScreen",
+          "title": "@{errorTitle}",
+          "subtitle": "@{errorSubtitle}",
+          "details": "@{errorDetails}",
+          "secondaryText": "@{secondaryActionText}",
+          "buttonText": "@{primaryButtonText}"
+        }
+      }
+    ]
+  }
+}

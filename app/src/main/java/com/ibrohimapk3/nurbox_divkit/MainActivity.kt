@@ -48,6 +48,8 @@ fun NurboxApp() {
     var showLogin by remember { mutableStateOf(false) }
     // true — поверх входа открыт экран ввода кода из SMS
     var showCode by remember { mutableStateOf(false) }
+    // true — поверх кода открыт общий экран ошибки
+    var showError by remember { mutableStateOf(false) }
     // true — после сканирования любого QR открыт экран «Взять пауэрбанк»
     var showRent by remember { mutableStateOf(false) }
 
@@ -77,14 +79,21 @@ fun NurboxApp() {
             "login-back" -> showLogin = false
             "get-code" -> showCode = true
             "code-back", "code-change-number" -> showCode = false
+            "sms-too-many-attempts" -> showError = true
+            "error-back" -> showError = false
+            "error-change-number", "error-return-number" -> {
+                showError = false
+                showCode = false
+            }
         }
     }
 
     // Назад закрывает верхний экран: сканер, вход, профиль, затем станцию
-    BackHandler(enabled = showRent || showScan || showCode || showLogin || showProfile || selectedStation != null) {
+    BackHandler(enabled = showRent || showScan || showError || showCode || showLogin || showProfile || selectedStation != null) {
         when {
             showRent -> showRent = false
             showScan -> showScan = false
+            showError -> showError = false
             showCode -> showCode = false
             showLogin -> showLogin = false
             showProfile -> showProfile = false
@@ -145,6 +154,18 @@ fun NurboxApp() {
                 asset = "a06_code",
                 onAction = ::handle,
                 modifier = Modifier.fillMaxSize().imePadding(),
+            )
+        }
+
+        if (showError) {
+            ErrorScreen(
+                title = "Слишком много попыток",
+                subtitle = "Новый код можно запросить через 15 минут",
+                details = "Для безопасности подождите 15 минут",
+                secondaryActionText = "Изменить номер",
+                primaryButtonText = "Вернуться к номеру",
+                onAction = ::handle,
+                modifier = Modifier.fillMaxSize(),
             )
         }
 

@@ -433,6 +433,10 @@
        "border": {
         "corner_radius": 16
        },
+       "action": {
+        "log_id": "sms_too_many_attempts",
+        "url": "nurbox://sms-too-many-attempts"
+       },
        "items": [
         {
          "type": "text",
